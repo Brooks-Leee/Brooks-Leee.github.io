@@ -8,7 +8,7 @@ const format=n=>String(n).padStart(2,'0');
 const date=[now.getFullYear(),format(now.getMonth()+1),format(now.getDate())];
 const revision=date.join('')+[now.getHours(),now.getMinutes(),now.getSeconds()].map(format).join('');
 if(revision<=previous)throw new Error('The clock precedes the previous build. Check the timezone before publishing.');
-const files=['index.html','home.js','common.js','manifest.webmanifest','meadow/index.html',
+const files=['index.html','home.js','common.js','particles.js','manifest.webmanifest','meadow/index.html',
   'meadow/app.js','meadow/gpu.js','resume/index.html'];
 for(const path of files){
  const url=new URL(path,site);

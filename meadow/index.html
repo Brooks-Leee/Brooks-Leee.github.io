@@ -1,34 +1,34 @@
 <!doctype html>
-<html lang="zh-CN" data-build="20261220231055">
+<html lang="zh-CN" data-build="20261221074442">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer">
 <title>风过草甸 · Brooks Studio</title>
-<link rel="modulepreload" href="../common.js?rev=20261220231055">
-<link rel="modulepreload" href="preset.js?rev=20261220231055">
-<link rel="modulepreload" href="gpu.js?rev=20261220231055">
-<link rel="modulepreload" href="grove.js?rev=20261220231055">
-<link rel="icon" href="../assets/mark.svg?rev=20261220231055">
-<link rel="apple-touch-icon" href="../assets/icon-180.png?rev=20261220231055">
-<link rel="stylesheet" href="../common.css?rev=20261220231055">
-<link rel="stylesheet" href="lab.css?rev=20261220231055">
+<link rel="modulepreload" href="../common.js?rev=20261221074442">
+<link rel="modulepreload" href="preset.js?rev=20261221074442">
+<link rel="modulepreload" href="gpu.js?rev=20261221074442">
+<link rel="modulepreload" href="grove.js?rev=20261221074442">
+<link rel="icon" href="../assets/mark.svg?rev=20261221074442">
+<link rel="apple-touch-icon" href="../assets/icon-180.png?rev=20261221074442">
+<link rel="stylesheet" href="../common.css?rev=20261221074442">
+<link rel="stylesheet" href="lab.css?rev=20261221074442">
 <script src="../vendor/qrcode.js" defer></script>
-<script type="module" src="app.js?rev=20261220231055"></script>
+<script type="module" src="app.js?rev=20261221074442"></script>
 </head>
 <body>
 <header>
- <a href="../" class="brand" aria-label="回到工作台"><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg?rev=20261220231055#back"/></svg><img alt="" src="../assets/mark.svg?rev=20261220231055"><b>Brooks Studio</b></a>
+ <a href="../" class="brand" aria-label="回到工作台"><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg?rev=20261221074442#back"/></svg><img alt="" src="../assets/mark.svg?rev=20261221074442"><b>Brooks Studio</b></a>
  <h1>风过草甸</h1>
- <button id="sendScene" class="btn bright"><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg?rev=20261220231055#qr"/></svg>分享参数</button>
+ <button id="sendScene" class="btn bright"><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg?rev=20261221074442#qr"/></svg>分享参数</button>
 </header>
 <main>
  <section class="view">
    <div id="workspace">
     <div id="stage">
-     <img id="still" alt="草甸默认场景预览" src="../assets/meadow.jpg?rev=20261220231055">
-     <video id="replay" hidden loop muted playsinline preload="none" data-src="../assets/meadow.mp4?rev=20261220231055"></video>
+     <img id="still" alt="草甸默认场景预览" src="../assets/meadow.jpg?rev=20261221074442">
+     <video id="replay" hidden loop muted playsinline preload="none" data-src="../assets/meadow.mp4?rev=20261221074442"></video>
      <canvas id="live" hidden tabindex="0" aria-label="草甸实时场景。拖动或按箭头键转动镜头，滚轮缩放。"></canvas>
      <div id="pair" hidden>
       <canvas id="previous"></canvas>
@@ -40,13 +40,13 @@
      <span id="legend" hidden>绿色近景　·　橙色远景</span>
     </div>
     <div class="toolbar">
-     <button class="square" id="play" aria-label="暂停" title="暂停" disabled><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg?rev=20261220231055#pause"/></svg></button>
+     <button class="square" id="play" aria-label="暂停" title="暂停" disabled><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg?rev=20261221074442#pause"/></svg></button>
      <div class="choices" id="cameras" aria-label="镜头">
       <button data-camera="0">全景</button><button data-camera="1">贴地</button><button data-camera="2">俯瞰</button>
      </div>
-     <button id="ab" class="btn tool" aria-pressed="false" title="定格当前画面再调参数" aria-label="对比画面"><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg?rev=20261220231055#compare"/></svg><span>对比</span></button>
-     <button class="square tool" title="保存画面" aria-label="保存画面" id="snap"><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg?rev=20261220231055#camera"/></svg></button>
-     <button class="square tool" title="放大画面" aria-label="放大画面" id="focus"><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg?rev=20261220231055#expand"/></svg></button>
+     <button id="ab" class="btn tool" aria-pressed="false" title="定格当前画面再调参数" aria-label="对比画面"><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg?rev=20261221074442#compare"/></svg><span>对比</span></button>
+     <button class="square tool" title="保存画面" aria-label="保存画面" id="snap"><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg?rev=20261221074442#camera"/></svg></button>
+     <button class="square tool" title="放大画面" aria-label="放大画面" id="focus"><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg?rev=20261221074442#expand"/></svg></button>
     </div>
    </div>
    <p id="viewHelp">拖动画面转向，滚轮缩放。点「对比」固定左侧画面，再调参数。</p>
@@ -63,7 +63,7 @@
    </div>
  </section>
  <aside id="settings">
-  <div class="sectionTitle"><h2>场景参数</h2><button id="reset"><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg?rev=20261220231055#reset"/></svg>重置</button></div>
+  <div class="sectionTitle"><h2>场景参数</h2><button id="reset"><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg?rev=20261221074442#reset"/></svg>重置</button></div>
   <fieldset id="fields" disabled>
    <div class="choices" id="looks" aria-label="环境预设"><button data-look="0">落日</button><button data-look="1">晴昼</button><button data-look="2">疾风</button></div>
    <div id="sliders"></div>

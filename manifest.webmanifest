@@ -8,9 +8,9 @@
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
   "icons": [
-    {"src": "assets/icon-192.png?rev=20261220231055", "sizes": "192x192", "type": "image/png"},
-    {"src": "assets/icon-512.png?rev=20261220231055", "sizes": "512x512", "type": "image/png"},
-    {"src": "assets/mark.svg?rev=20261220231055", "sizes":"any", "type":"image/svg+xml"}
+    {"src": "assets/icon-192.png?rev=20261221074442", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/icon-512.png?rev=20261221074442", "sizes": "512x512", "type": "image/png"},
+    {"src": "assets/mark.svg?rev=20261221074442", "sizes":"any", "type":"image/svg+xml"}
   ],
   "shortcuts": [{"name":"草地实验室","url":"./meadow/"}]
 }

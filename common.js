@@ -1,4 +1,4 @@
-const icons=new URL('./assets/ui.svg?rev=20261220231055',import.meta.url);
+const icons=new URL('./assets/ui.svg?rev=20261221074442',import.meta.url);
 export const $=id=>document.getElementById(id);
 export const icon=id=>`<svg class="ico" aria-hidden="true"><use href="${icons}#${id}"/></svg>`;
 export function notice(text){

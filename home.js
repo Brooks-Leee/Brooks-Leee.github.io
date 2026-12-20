@@ -1,6 +1,6 @@
-import {$,icon,share,notice} from './common.js?rev=20261220231055';
+import {$,icon,share,notice} from './common.js?rev=20261221074442';
 
-import {shortcuts,forget,personalURL,folderURL,itemURL} from './profile.js?rev=20261220231055';
+import {shortcuts,forget,personalURL,folderURL,itemURL} from './profile.js?rev=20261221074442';
 let profile;
 function setBooks(){
   profile=shortcuts();
@@ -71,4 +71,4 @@ function menu(open){
 $('menu').onclick=()=>menu(!$('nav').classList.contains('open'));
 document.addEventListener('click',e=>{if(!e.composedPath().includes($('menu'))&&$('nav').classList.contains('open'))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
-import('./particles.js?rev=20261220231055').then(({particles})=>particles($('field'),icon)).catch(()=>{});
+import('./particles.js?rev=20261221074442').then(({particles})=>particles($('field'),icon)).catch(()=>{});
