@@ -1,0 +1,16 @@
+# Keep personal archives and machine-specific files out of this public tree.
+.env
+.env.*
+*.pdf
+*.jsonl
+*.zip
+*.har
+*.log
+*.pem
+*.key
+*.local.*
+private/
+personal/
+node_modules/
+.DS_Store
+Thumbs.db

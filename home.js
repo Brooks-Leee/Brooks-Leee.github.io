@@ -1,6 +1,6 @@
-import {$,icon,share,notice} from './common.js?rev=20261220224950';
+import {$,icon,share,notice} from './common.js?rev=20261220230317';
 
-import {shortcuts,forget,personalURL,folderURL,itemURL} from './profile.js?rev=20261220224950';
+import {shortcuts,forget,personalURL,folderURL,itemURL} from './profile.js?rev=20261220230317';
 let profile;
 function setBooks(){
   profile=shortcuts();
@@ -35,7 +35,8 @@ $('phone').onclick=()=>{
 };
 
 const film=$('film'),motion=$('motion');
-let want=!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
+let want=!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData
+  && !['slow-2g','2g','3g'].includes(navigator.connection?.effectiveType);
 function display(playing) {
   motion.innerHTML=icon(playing?'pause':'play');
   motion.title=playing?'暂停预览':'播放预览';
@@ -56,7 +57,10 @@ film.onpause=()=>display(false);
 motion.onclick=()=>{want=film.paused;update(true)};
 const visibility=new IntersectionObserver(([entry])=>entry.isIntersecting?update():film.pause());
 visibility.observe(film);
-document.addEventListener('visibilitychange',()=>{if(film.getBoundingClientRect().bottom>0)update()});
+document.addEventListener('visibilitychange',()=>{
+  const area=film.getBoundingClientRect();
+  if(area.bottom>0&&area.top<innerHeight)update();
+});
 
 function menu(open){
   $('nav').classList.toggle('open',open);
@@ -80,4 +84,4 @@ tabs.forEach(tab=>tab.onclick=()=>{
   });
   $('count').textContent=String(n).padStart(2,'0');
 });
-import('./particles.js?rev=20261220224950').then(({particles})=>particles($('field'),icon)).catch(()=>{});
+import('./particles.js?rev=20261220230317').then(({particles})=>particles($('field'),icon)).catch(()=>{});

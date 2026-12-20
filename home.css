@@ -14,6 +14,7 @@ html{scroll-behavior:smooth}
 #menu{display:none}
 .sky{position:relative;isolation:isolate;min-height:clamp(458px,54vh,640px);display:grid;align-items:center;overflow:hidden}
 #field{position:absolute;inset:0;width:100%;height:100%;user-select:none;z-index:-1;touch-action:pan-y}
+#field:not([width]){background:radial-gradient(#568cff66 .75px,transparent .95px) 0 0/11px 11px;mask-image:radial-gradient(ellipse 32% 48% at 8% 38%,#000,transparent),radial-gradient(ellipse 32% 48% at 92% 64%,#000,transparent)}
 .heroContent{display:flex;flex-direction:column;align-items:center;position:relative;text-align:center;padding:78px 20px 84px;pointer-events:none}
 .heroContent a{pointer-events:auto}
 h1{letter-spacing:-.046em;word-spacing:.045em;font-weight:460;font-size:clamp(69px,7.2vw,126px);line-height:1.08;padding-right:.04em}

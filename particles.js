@@ -17,6 +17,7 @@ export function particles(canvas,icon){
  const buckets=Array.from({length:ink.length*7},()=>[]);
  function setup(){
    W=sky.clientWidth;H=sky.clientHeight;
+   if(!W||!H)return;
    ratio=Math.min(devicePixelRatio||1,2);
    canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio);
    ctx.setTransform(ratio,0,0,ratio,0,0);
@@ -42,6 +43,7 @@ export function particles(canvas,icon){
    draw();
  }
  function draw(){
+   if(!W||!H||!points)return;
    ctx.clearRect(0,0,W,H);
    const t=clock;
    const [waves,rings,grid]=weights;

@@ -1,6 +1,6 @@
-import {$,icon,notice,share} from '../common.js?rev=20261220224950';
-import {bounds,cameras,looks,defaults,pack,unpack,clamp} from './preset.js?rev=20261220224950';
-import {createRenderer} from './gpu.js?rev=20261220224950';
+import {$,icon,notice,share} from '../common.js?rev=20261220230317';
+import {bounds,cameras,looks,defaults,pack,unpack,clamp} from './preset.js?rev=20261220230317';
+import {createRenderer} from './gpu.js?rev=20261220230317';
 
 const canvas=$('live'), clip=$('replay'), pair=$('pair'), stage=$('stage');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -133,7 +133,7 @@ canvas.addEventListener('wheel',e=>{
 },{passive:false});
 
 function stats(r){
- const ms=v=>v==null?'—':v<.01?'<0.01':v.toFixed(2);
+ const ms=v=>v==null?'—':v===0?'≈0':v<.01?'<0.01':v.toFixed(2);
  $('blades').textContent=r.blades.toLocaleString('en-US');
  $('scatter').textContent=ms(r.scatter);
  $('draw').textContent=ms(r.draw);
