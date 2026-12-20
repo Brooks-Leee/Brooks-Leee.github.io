@@ -3,30 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101210">
+<meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>回到原对话 · Brooks Studio</title>
-<link rel="icon" href="../assets/mark.svg">
-<link rel="stylesheet" href="../common.css?rev=20261220215000">
+<link rel="icon" href="../assets/mark.svg?rev=20261220224950">
+<link rel="stylesheet" href="../common.css?rev=20261220224950">
 <style>
  body{padding:34px 20px 44px;max-width:620px;margin:auto}
  .brand{font-size:19px}.brand img{width:30px;height:30px}
- main{margin-top:49px}h1{font-size:30px}
- #topic{color:var(--lime);margin-top:12px;font-size:18px;line-height:1.6}
+ main{margin-top:40px}h1{font-size:34px;font-weight:540}
+ #topic{color:var(--accent);margin-top:12px;font-size:18px;line-height:1.6}
  .parts{display:flex;flex-direction:column;gap:15px;margin:27px 0}
- section{padding:23px;border:1px solid var(--stroke);border-radius:18px;background:var(--card)}
- h2{font-size:19px}p{color:#bbc2b8;line-height:1.78;font-size:15px;margin-top:11px}
+ section{padding:23px;border:1px solid var(--stroke);border-radius:18px;background:linear-gradient(115deg,#f6f9ff,#fcfcfe)}
+ h2{font-size:19px;font-weight:530}p{color:#4c5569;line-height:1.78;font-size:15px;margin-top:11px}
  section a.btn,section button{margin-top:16px}
  .btn{font-size:14px}
  .actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
  aside{font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:16px}
- aside a:hover{color:var(--lime)}
+ aside a:hover{color:var(--accent)}
  @media(max-width:760px),(pointer:coarse){#mobile{order:-1}main{margin-top:31px}section{padding:20px}}
 </style>
 </head>
 <body>
-<a href="../" class="brand"><img src="../assets/mark.svg" alt="">Brooks <span>Studio</span></a>
+<a href="../" class="brand"><img src="../assets/mark.svg?rev=20261220224950" alt="">Brooks <span>Studio</span></a>
 <main>
 <h1>回到原对话</h1>
 <p id="topic">按阅读版上的对话标题查找。</p>
@@ -53,8 +53,8 @@
 <div id="toast" hidden role="status"></div>
 </main>
 <script type="module">
- import {shortcuts,threadOK,itemURL} from '../profile.js?rev=20261220215000';
- import {$,notice} from '../common.js?rev=20261220215000';
+ import {shortcuts,threadOK,itemURL} from '../profile.js?rev=20261220224950';
+ import {$,notice} from '../common.js?rev=20261220224950';
  const current=shortcuts();
  const id=location.hash.slice(1)||current.thread;
  function makeCopy(button,text){

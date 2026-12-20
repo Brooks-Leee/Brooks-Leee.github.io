@@ -1,7 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
- <rect width="64" height="64" rx="17" fill="#defb91"/>
- <g fill="#142015" transform="skewX(-12) translate(7)">
-  <path d="M15 12h21c8 0 13 3.5 13 10.3 0 4.2-2.5 7.7-6.2 9.4 5 1.1 7.6 4 7.6 8.6C50.4 48 44.5 52 36 52H15l9.7-9H35c2.8 0 4.7-1.4 4.7-3.9 0-2.2-1.6-3.6-4.7-3.6H23l9.3-8h2.2c2.4 0 4-1.3 4-3.4 0-2.2-1.6-3.2-4.3-3.2H15Z"/>
-  <path d="M15 26h11L15 36Zm0 14.5 1.5-1.4H24l-9 8.3Z"/>
- </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<defs>
+ <linearGradient id="a" x1="9" y1="50" x2="37" y2="9" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#1536d0"/><stop offset=".4" stop-color="#176bff"/><stop offset="1" stop-color="#38c0fb"/>
+ </linearGradient>
+ <linearGradient id="b" x1="18" y1="31" x2="51" y2="22" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#1742de"/><stop offset="1" stop-color="#7751ff"/>
+ </linearGradient>
+ <linearGradient id="c" x1="16" y1="54" x2="49" y2="40" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#39aeff"/><stop offset=".45" stop-color="#075dfb"/><stop offset="1" stop-color="#4244f6"/>
+ </linearGradient>
+</defs>
+<g stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<path d="M32 10h5c17 0 17 21-1 21H21" stroke="url(#b)"/>
+<path d="M21 31h19c22 0 17 23-1 23H15" stroke="url(#c)"/>
+<path d="M14 54Q7 54 11 46L24 16Q26 10 33 10h3" stroke="url(#a)"/>
+</g>
 </svg>

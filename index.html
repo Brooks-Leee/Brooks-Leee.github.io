@@ -1,84 +1,98 @@
 <!doctype html>
-<html lang="zh-CN" data-build="20261220215000">
+<html lang="zh-CN" data-build="20261220224950">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#101210">
-<meta name="description" content="Brooks 的图形实验、独立游戏与阅读空间。打开 WebGPU 草地，实时调整风、光照和植被。">
-<title>Brooks Studio · 项目预览</title>
-<link rel="icon" href="assets/mark.svg">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="common.css?rev=20261220215000">
-<link rel="stylesheet" href="home.css?rev=20261220215000">
-<link rel="stylesheet" href="private.css?rev=20261220215000">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Brooks 的图形实验、独立游戏与私人阅读入口。">
+<title>Brooks Studio</title>
+<link rel="icon" href="assets/mark.svg?rev=20261220224950">
+<link rel="apple-touch-icon" href="assets/icon-180.png?rev=20261220224950">
+<link rel="manifest" href="manifest.webmanifest?rev=20261220224950">
+<link rel="preload" as="font" href="vendor/manrope.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="common.css?rev=20261220224950">
+<link rel="stylesheet" href="home.css?rev=20261220224950">
 <script src="vendor/qrcode.js" defer></script>
-<script type="module" src="home.js?rev=20261220215000"></script>
+<script type="module" src="home.js?rev=20261220224950"></script>
 </head>
 <body class="home">
-<header class="wrap top">
- <a class="brand" href="./" aria-label="Brooks Studio 首页"><img alt="" src="assets/mark.svg">Brooks <span>Studio</span></a>
- <nav aria-label="主导航">
-   <a href="meadow/">图形实验</a><a href="#projects">游戏</a>
-   <a data-talk target="_blank" rel="noopener noreferrer" href="https://drive.google.com/drive/search?q=Brooks%20Studio">项目对话</a>
-   <a data-shelf target="_blank" rel="noopener noreferrer" href="https://drive.google.com/drive/search?q=Brooks%20Studio">私人书架</a>
- </nav>
- <button id="phone" class="btn"><svg class="ico" aria-hidden="true"><use href="assets/ui.svg#qr"/></svg>手机看</button>
+<header class="masthead">
+ <div class="top">
+  <a class="brand" href="./" aria-label="Brooks Studio 首页"><img alt="" src="assets/mark.svg?rev=20261220224950">Brooks Studio</a>
+  <nav id="nav" aria-label="主导航">
+   <a href="#projects">作品<svg class="ico" aria-hidden="true"><use href="assets/ui.svg?rev=20261220224950#down"/></svg></a>
+   <a data-talk target="_blank" rel="noopener noreferrer" href="https://drive.google.com/drive/search?q=Brooks%20Studio">对话归档<svg class="ico" aria-hidden="true"><use href="assets/ui.svg?rev=20261220224950#open"/></svg></a>
+   <a data-shelf target="_blank" rel="noopener noreferrer" href="https://drive.google.com/drive/search?q=Brooks%20Studio">书架目录<svg class="ico" aria-hidden="true"><use href="assets/ui.svg?rev=20261220224950#open"/></svg></a>
+  </nav>
+  <div class="tools">
+   <a class="source" href="https://github.com/Brooks-Leee/Brooks-Leee.github.io" rel="noopener noreferrer" target="_blank">GitHub<svg class="ico" aria-hidden="true"><use href="assets/ui.svg?rev=20261220224950#open"/></svg></a>
+   <button id="phone" class="btn bright"><svg class="ico" aria-hidden="true"><use href="assets/ui.svg?rev=20261220224950#qr"/></svg>手机看</button>
+   <button id="menu" aria-expanded="false" aria-label="打开导航" aria-controls="nav"><svg class="ico" aria-hidden="true"><use href="assets/ui.svg?rev=20261220224950#menu"/></svg></button>
+  </div>
+ </div>
 </header>
-<main class="wrap">
- <section class="personal" aria-label="个人资料" id="private" hidden>
-  <div class="mini">
-   <a id="newTalk" target="_blank" rel="noopener noreferrer">
-    <svg class="ico" aria-hidden="true"><use href="assets/ui.svg#chat"/></svg>
-    <div><h2>项目对话</h2><p>本次对话 · 结论与下一步 ↗</p></div>
-   </a>
-   <div class="miniActions"><a id="resume" href="resume/">回到原对话</a><a data-talk target="_blank" rel="noopener noreferrer">全部记录 ↗</a></div>
-  </div>
-  <div class="mini books">
-   <a id="book" target="_blank" rel="noopener noreferrer">
-    <svg class="ico" aria-hidden="true"><use href="assets/ui.svg#book"/></svg>
-    <div><h2>私人书架</h2><p>读本次文章 · PDF ↗</p></div>
-   </a>
-   <div class="miniActions"><a data-shelf target="_blank" rel="noopener noreferrer">全部资料 ↗</a></div>
-  </div>
- </section>
- <section class="hero" aria-labelledby="featured">
-   <img class="poster" alt="夕阳下，一条小径穿过花草和树木，伸向远处的山谷。" width="2048" height="1152" fetchpriority="high" src="assets/meadow.jpg?rev=20261220215000">
-   <video id="film" muted loop playsinline preload="none" aria-hidden="true" data-src="assets/meadow.mp4?rev=20261220215000"></video>
-   <div class="intro">
-     <div class="kicker"><i></i> WEBGPU LAB <span></span> 实时图形</div>
-     <h1 id="featured">风过草甸</h1>
-     <p>调节风向、光照与草叶密度，<br class="compact">实时查看画面与性能。</p>
-     <a class="btn bright enter" href="meadow/">进入实验室<svg class="ico" aria-hidden="true"><use href="assets/ui.svg#arrow"/></svg></a>
+<main>
+ <section class="sky" aria-labelledby="word">
+   <canvas id="field" aria-hidden="true"></canvas>
+   <div class="heroContent">
+    <h1 id="word">Brooks Studio</h1>
+    <div class="entry">
+     <a class="btn bright" href="https://drive.google.com/drive/search?q=Brooks%20Studio" target="_blank" rel="noopener noreferrer" id="newTalk"><svg class="ico" aria-hidden="true"><use href="assets/ui.svg?rev=20261220224950#chat"/></svg>项目对话</a>
+     <a class="btn" href="https://drive.google.com/drive/search?q=Brooks%20Studio" target="_blank" rel="noopener noreferrer" id="book"><svg class="ico" aria-hidden="true"><use href="assets/ui.svg?rev=20261220224950#book"/></svg>私人书架</a>
+    </div>
+    <div class="continuation">
+     <a href="resume/" id="resume" hidden><svg class="ico" aria-hidden="true"><use href="assets/ui.svg?rev=20261220224950#return"/></svg><span>回到原对话</span><b id="topic"></b><svg class="ico" aria-hidden="true"><use href="assets/ui.svg?rev=20261220224950#open"/></svg></a>
+     <a href="meadow/" id="featured"><span class="statusDot"></span>试试 WebGPU 草地实验<svg class="ico" aria-hidden="true"><use href="assets/ui.svg?rev=20261220224950#arrow"/></svg></a>
+    </div>
    </div>
-   <button id="motion" type="button" class="square" aria-label="播放预览" title="播放预览"><svg class="ico" aria-hidden="true"><use href="assets/ui.svg#play"/></svg></button>
- </section>
- <section id="projects" aria-labelledby="listTitle">
-   <div class="sectionHead"><h2 id="listTitle">游戏与阅读</h2><span class="date">站点更新 <time data-release>2026.12.20</time></span></div>
-   <div class="shelf">
-     <a class="project" href="https://brooks-leee.github.io/penguin-xiake/">
-       <div class="cover"><img src="assets/pond.jpg" width="1024" height="628" alt="戴着斗笠的企鹅剑客站在草丛中"></div>
-       <div class="caption"><div><h3>剑客村长</h3><p>小池塘 <span>·</span> 动作冒险</p></div>
-       <svg class="ico" aria-hidden="true"><use href="assets/ui.svg#open"/></svg></div>
-     </a>
-     <a class="project" href="flight/">
-       <div class="cover"><img src="assets/flight.jpg" width="1024" height="628" alt="飞行员穿过雪山峡谷中的发光圆环"></div>
-       <div class="caption"><div><h3>火箭飞鼠</h3><p>雪鹰峰 <span>·</span> 翼装速降</p></div>
-       <svg class="ico" aria-hidden="true"><use href="assets/ui.svg#open"/></svg></div>
-     </a>
-     <a class="project" data-shelf target="_blank" rel="noopener noreferrer" href="https://drive.google.com/drive/search?q=Brooks%20Studio">
-       <div class="cover"><img src="assets/library.svg" width="1024" height="628" alt=""></div>
-       <div class="caption"><div><h3>私人书架<svg class="ico" aria-hidden="true"><use href="assets/ui.svg#lock"/></svg></h3><p id="shelfNote">登录 Google Drive 查找资料</p></div>
-       <svg class="ico" aria-hidden="true"><use href="assets/ui.svg#open"/></svg></div>
-     </a>
+   <div class="motionBar" aria-label="粒子背景" hidden>
+    <button data-flow="2" aria-label="网格" title="网格" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="assets/ui.svg?rev=20261220224950#grid"/></svg></button>
+    <button data-flow="1" aria-label="轨道" title="轨道" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="assets/ui.svg?rev=20261220224950#orbit"/></svg></button>
+    <button data-flow="0" aria-label="波浪" title="波浪" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="assets/ui.svg?rev=20261220224950#wave"/></svg></button>
+    <button id="stopField" aria-label="暂停粒子" title="暂停粒子"><svg class="ico" aria-hidden="true"><use href="assets/ui.svg?rev=20261220224950#pause"/></svg></button>
    </div>
+ </section>
+ <section class="wrap" id="projects" aria-labelledby="listTitle">
+  <div class="sectionHead">
+   <h2 id="listTitle">作品<span id="count">03</span></h2>
+   <div id="tabs" role="group" aria-label="按类型查看">
+    <button data-kind="all" aria-pressed="true">全部</button>
+    <button data-kind="lab" aria-pressed="false">图形实验</button>
+    <button data-kind="game" aria-pressed="false">游戏</button>
+   </div>
+  </div>
+  <div class="gallery">
+   <article class="work" data-type="lab">
+    <a href="meadow/" class="enter">
+     <figure class="cover">
+      <img src="assets/meadow.jpg?rev=20261220224950" width="2048" height="1152" alt="落日下的小径和草甸">
+      <video id="film" muted loop playsinline preload="none" aria-hidden="true" data-src="assets/meadow.mp4?rev=20261220224950"></video>
+     </figure>
+     <div class="caption"><div><h3>风过草甸</h3><p>WebGPU　/　实时草地实验</p></div><svg class="ico" aria-hidden="true"><use href="assets/ui.svg?rev=20261220224950#open"/></svg></div>
+    </a>
+    <button id="motion" type="button" aria-label="播放预览" title="播放预览"><svg class="ico" aria-hidden="true"><use href="assets/ui.svg?rev=20261220224950#play"/></svg></button>
+   </article>
+   <article class="work" data-type="game">
+    <a href="https://brooks-leee.github.io/penguin-xiake/">
+     <figure class="cover"><img src="assets/pond.jpg" width="1024" height="628" alt="草丛中戴着斗笠的企鹅剑客"></figure>
+     <div class="caption"><div><h3>剑客村长</h3><p>WebGL　/　小池塘冒险</p></div><svg class="ico" aria-hidden="true"><use href="assets/ui.svg?rev=20261220224950#open"/></svg></div>
+    </a>
+   </article>
+   <article class="work" data-type="game">
+    <a href="flight/">
+     <figure class="cover"><img src="assets/flight.jpg" width="1024" height="628" alt="掠过雪山峡谷的翼装飞行员"></figure>
+     <div class="caption"><div><h3>火箭飞鼠</h3><p>WebGL　/　雪鹰峰翼装速降</p></div><svg class="ico" aria-hidden="true"><use href="assets/ui.svg?rev=20261220224950#open"/></svg></div>
+    </a>
+   </article>
+  </div>
  </section>
 </main>
 <footer class="wrap">
  <span>© 2026 Brooks Studio</span>
  <button id="forget" hidden>清除此设备的个人入口</button>
- <a href="https://github.com/Brooks-Leee/Brooks-Leee.github.io" rel="noopener noreferrer" target="_blank">GitHub <svg class="ico" aria-hidden="true"><use href="assets/ui.svg#open"/></svg></a>
+ <span>更新于 <time data-release>2026.12.20</time></span>
+ <a href="https://github.com/Brooks-Leee/Brooks-Leee.github.io" rel="noopener noreferrer" target="_blank">GitHub <svg class="ico" aria-hidden="true"><use href="assets/ui.svg?rev=20261220224950#open"/></svg></a>
 </footer>
 <div id="toast" role="status" hidden></div>
 <button id="update" hidden>有新版本，点此刷新</button>

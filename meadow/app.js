@@ -1,6 +1,6 @@
-import {$,icon,notice,share} from '../common.js?rev=20261220215000';
-import {bounds,cameras,looks,defaults,pack,unpack,clamp} from './preset.js?rev=20261220215000';
-import {createRenderer} from './gpu.js?rev=20261220215000';
+import {$,icon,notice,share} from '../common.js?rev=20261220224950';
+import {bounds,cameras,looks,defaults,pack,unpack,clamp} from './preset.js?rev=20261220224950';
+import {createRenderer} from './gpu.js?rev=20261220224950';
 
 const canvas=$('live'), clip=$('replay'), pair=$('pair'), stage=$('stage');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -9,6 +9,7 @@ if(!state){notice('这组参数无法识别，已载入默认场景');state={...
 if(!location.hash&&reduced)state.paused=1;
 let sim=state.ms/1000,engine,recording=false,dirty=true,stamp=0,frames=0,begin=0,frame=0,saveTimer;
 const small=matchMedia('(pointer:coarse)').matches||innerWidth<730;
+let sharedScene=pack(state,sim);
 const values=[
  ['wind','风力',' ×'],['direction','风向','°'],['day','日照','%',100],
  ['density','草叶密度','%'],['length','草高',' cm'],['flowers','花量',' ×'],
@@ -86,7 +87,7 @@ addEventListener('keydown',e=>{
  if(e.key==='Escape'&&document.body.classList.contains('expanded')&&!$('send')?.open)$('focus').click();
 });
 $('sendScene').onclick=()=>{
- const url=new URL('./',location.href);url.hash=pack(state,sim);
+ const url=new URL('./',location.href);url.hash=recording?sharedScene:pack(state,sim);
  save();share(url.href,'在另一台设备查看','扫描二维码或复制链接。镜头、风向、光照和草叶设置都会保留。对比用的左侧定格图仅在当前页面可见。');
 };
 $('reset').onclick=()=>{
@@ -169,7 +170,7 @@ addEventListener('pageshow',resume);
 addEventListener('hashchange',()=>{
  const options=unpack(location.hash);
  if(!options)return;
- clearPair();state=options;sim=state.ms/1000;showControls();dirty=true;
+ clearPair();state=options;sim=state.ms/1000;sharedScene=pack(state,sim);showControls();dirty=true;
 });
 function enable(active){
  $('fields').disabled=!active;
@@ -179,7 +180,7 @@ function enable(active){
 }
 function fallback(reason){
  if(recording)return;
- recording=true;cancelAnimationFrame(frame);
+ sharedScene=pack(state,sim);recording=true;cancelAnimationFrame(frame);
  engine?.destroy();engine=null;clearPair();enable(false);
  $('fallback').hidden=false;$('reason').textContent=reason;
  $('mode').textContent='默认场景 · 实录';canvas.hidden=true;
