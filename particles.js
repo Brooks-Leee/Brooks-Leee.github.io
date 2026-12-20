@@ -130,13 +130,13 @@ export function particles(canvas,icon){
  function loop(now){
    request=0;
    if(!visible||document.hidden)return;
-   if(now-last>31||!last){
+   if(now!==last){
      const delta=last?Math.min(64,now-last):16;
      last=now;
      if(!paused)clock+=delta/1000;
      transition=clamp(transition+delta/910);
      weights=from.map((v,i)=>v+((mode===i?1:0)-v)*ease(transition));
-     mouse.size+=(mouse.goal-mouse.size)*.16;
+     mouse.size+=(mouse.goal-mouse.size)*(1-Math.exp(-delta/154));
      draw();
    }
    if(!paused||transition<1)start();

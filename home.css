@@ -1,7 +1,7 @@
 html{scroll-behavior:smooth}
 .wrap{width:min(90%,1440px);margin-inline:auto}
 .masthead{position:sticky;top:0;z-index:10;background:#ffffffee;backdrop-filter:blur(20px);border-bottom:1px solid #eceef2}
-.top,.tools,#nav,#nav a,.source,.entry,.continuation a,.motionBar,.motionBar button,#menu,#tabs,.sectionHead,h2,.caption,#motion,footer,footer a{display:flex;align-items:center}
+.top,.tools,#nav,#nav a,.source,.entry,.continuation a,.motionBar,.motionBar button,#menu,.sectionHead,h2,.caption,#motion,footer,footer a{display:flex;align-items:center}
 .top{margin:auto;padding-inline:clamp(26px,4.2vw,84px);height:65px;gap:clamp(29px,4vw,72px);max-width:1760px}
 #nav{gap:clamp(22px,2.6vw,42px);font-size:14px;color:#434752}
 #nav a,.source{gap:6px}
@@ -29,26 +29,19 @@ h1{letter-spacing:-.046em;word-spacing:.045em;font-weight:460;font-size:clamp(69
 .continuation b:empty{display:none}
 .continuation .ico{width:15px;height:15px}
 .statusDot{background:#2c71ff;width:6px;height:6px;border-radius:50%;margin-right:3px;box-shadow:0 0 0 4px #e7efff}
-.motionBar{position:absolute;right:5%;bottom:24px;padding:3px;border-radius:50px;border:1px solid #e6e9f1;color:#636977;background:#fffd;backdrop-filter:blur(12px)}
+.motionBar{position:absolute;right:5%;bottom:24px;padding:0;gap:6px;color:#606778}
 .motionBar button,#menu{justify-content:center;height:32px;width:34px;border-radius:50%}
-.motionBar button[aria-pressed=true]{background:#edf2ff;color:#235bef}
+.motionBar button[aria-pressed=true]{color:#1455ef}
 .motionBar .ico{height:17px;width:17px}
-#stopField{margin-left:3px}
+#stopField{margin-left:4px;position:relative}#stopField::before{content:"";height:14px;position:absolute;left:-5px;border-left:1px solid #d3d9e4}
 #projects{scroll-margin-top:70px;padding-block:24px 74px}
 .sectionHead{justify-content:space-between;gap:14px;margin-bottom:23px}
 h2{font-weight:550;font-size:clamp(27px,2.3vw,40px);gap:12px;line-height:1.27;letter-spacing:-.03em}
 #count{font:13px var(--mono);color:#7a818d;letter-spacing:0;align-self:flex-start;margin-top:4px}
-#tabs{gap:4px;background:#f4f5f8;padding:4px;border-radius:32px}
-#tabs button{padding:8px 18px;font-size:14px;border-radius:32px;color:#565d68;line-height:1.4;transition:background-color .2s}
-#tabs button[aria-pressed=true]{background:white;color:#191b20;box-shadow:0 1px 4px #2028411c}
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.75vw,30px)}
-.gallery[data-active=game]{grid-template-columns:repeat(2,minmax(0,1fr))}
-.gallery[data-active=lab]{grid-template-columns:minmax(0,1fr)}
-.gallery[data-active=lab] .cover{aspect-ratio:2.75}
-.gallery[data-active=lab] .cover img,.gallery[data-active=lab] .cover video{object-position:50% 25%}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.75vw,30px)}
 .work{position:relative;min-width:0}
 .work a{display:block}
-.cover{position:relative;overflow:hidden;aspect-ratio:1.74;background:#f4f6fa;border-radius:22px;isolation:isolate}
+.cover{position:relative;overflow:hidden;aspect-ratio:2.11;background:#f4f6fa;border-radius:9px;isolation:isolate}
 .cover img,.cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .33s,transform .75s cubic-bezier(.2,.8,.2,1)}
 .cover video{opacity:0}
 .cover video.ready{opacity:1}
@@ -64,7 +57,6 @@ footer time{font:13px var(--mono)}
 footer a{gap:4px}footer .ico{width:14px;height:14px}
 @media(hover:hover){
  #nav a:hover,.continuation a:hover,.continuation a:hover b,.motionBar button:hover,footer a:hover,footer button:hover,.work a:hover .caption>.ico{color:var(--accent)}
- #tabs button:hover,.source:hover{background:#f9faff;color:var(--text)}
  .work a:hover img,.work a:hover video{transform:scale(1.045)}
  .work a:hover .caption>.ico{transform:translate(3px,-3px)}
 }
@@ -75,7 +67,7 @@ footer a{gap:4px}footer .ico{width:14px;height:14px}
  .sky{min-height:448px}.entry .btn{height:50px;padding:0 24px}
  #projects{padding-top:16px}
  .caption{padding:14px 1px}.caption p{font-size:12px}.caption h3{font-size:19px}
- .cover{border-radius:17px;aspect-ratio:1.43}
+ .cover{border-radius:8px;aspect-ratio:1.86}
  .gallery{gap:16px}.caption>.ico{width:19px}
 }
 @media(max-width:730px){
@@ -99,9 +91,8 @@ footer a{gap:4px}footer .ico{width:14px;height:14px}
  #projects{padding-top:22px;padding-bottom:42px}
  .sectionHead{margin-bottom:17px}
  h2{font-size:25px;gap:7px}#count{font-size:11px;margin-top:2px}
- #tabs{gap:0;padding:3px}#tabs button{font-size:12px;padding:8px 12px}
- .gallery,.gallery[data-active=game]{grid-template-columns:1fr;gap:17px}
- .cover,.gallery[data-active=lab] .cover{border-radius:19px;aspect-ratio:1.8}
+ .gallery{grid-template-columns:1fr;gap:17px}
+ .cover{border-radius:8px;aspect-ratio:1.8}
  .caption{padding:14px 2px 13px}.caption h3{font-size:20px}.caption p{font-size:13px;margin-top:6px}
  .caption>.ico{width:21px;height:21px}
  footer{font-size:12px;gap:17px 10px;padding-top:21px}
@@ -110,6 +101,5 @@ footer a{gap:4px}footer .ico{width:14px;height:14px}
 @media(max-width:365px){
  .tools{gap:3px}.brand{font-size:16px}.brand img{width:23px}
  .tools #phone{padding-inline:10px}.entry .btn{padding:0 15px;font-size:14px}
- #tabs button{padding:8px 10px}
  .continuation b{max-width:42vw}
 }

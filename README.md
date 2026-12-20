@@ -45,6 +45,5 @@ git push origin main
 ## 项目来源
 
 - 《剑客村长》直接链接到独立的 [项目站](https://brooks-leee.github.io/penguin-xiake/)，跟随该项目自己的部署。
-- 《火箭飞鼠》来自已公开的游戏分支，当前快照见 [revision.txt](flight/revision.txt)。更新时先审查目标提交，再运行 `node tools/import-flight.mjs <本地游戏仓库> <提交哈希>`，核对 flight 目录、封面和运行效果后发布。工具不切换原仓库分支。
 - 封面和预览视频是已发布素材。修改视觉效果后，需重新采集并发布相应封面。
 - 字体 Manrope 以 [SIL OFL](vendor/Manrope-OFL.txt) 授权。二维码通过本地 [qrcode-generator](vendor/LICENSE.txt) 生成。

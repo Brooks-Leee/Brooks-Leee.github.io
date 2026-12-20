@@ -1,6 +1,6 @@
-import {$,icon,share,notice} from './common.js?rev=20261220230317';
+import {$,icon,share,notice} from './common.js?rev=20261220231055';
 
-import {shortcuts,forget,personalURL,folderURL,itemURL} from './profile.js?rev=20261220230317';
+import {shortcuts,forget,personalURL,folderURL,itemURL} from './profile.js?rev=20261220231055';
 let profile;
 function setBooks(){
   profile=shortcuts();
@@ -71,17 +71,4 @@ function menu(open){
 $('menu').onclick=()=>menu(!$('nav').classList.contains('open'));
 document.addEventListener('click',e=>{if(!e.composedPath().includes($('menu'))&&$('nav').classList.contains('open'))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
-const tabs=document.querySelectorAll('#tabs button');
-tabs.forEach(tab=>tab.onclick=()=>{
-  const kind=tab.dataset.kind;
-  tabs.forEach(b=>b.setAttribute('aria-pressed',String(tab===b)));
-  const projects=document.querySelector('.gallery');
-  projects.dataset.active=kind;
-  let n=0;
-  projects.querySelectorAll('article').forEach(a=>{
-    a.hidden=kind!=='all'&&a.dataset.type!==kind;
-    if(!a.hidden)n++;
-  });
-  $('count').textContent=String(n).padStart(2,'0');
-});
-import('./particles.js?rev=20261220230317').then(({particles})=>particles($('field'),icon)).catch(()=>{});
+import('./particles.js?rev=20261220231055').then(({particles})=>particles($('field'),icon)).catch(()=>{});
