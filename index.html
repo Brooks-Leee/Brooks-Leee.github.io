@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN" data-build="20261220215000">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#101210">
+<meta name="description" content="Brooks 的图形实验、独立游戏与阅读空间。打开 WebGPU 草地，实时调整风、光照和植被。">
+<title>Brooks Studio · 项目预览</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="common.css?rev=20261220215000">
+<link rel="stylesheet" href="home.css?rev=20261220215000">
+<link rel="stylesheet" href="private.css?rev=20261220215000">
+<script src="vendor/qrcode.js" defer></script>
+<script type="module" src="home.js?rev=20261220215000"></script>
+</head>
+<body class="home">
+<header class="wrap top">
+ <a class="brand" href="./" aria-label="Brooks Studio 首页"><img alt="" src="assets/mark.svg">Brooks <span>Studio</span></a>
+ <nav aria-label="主导航">
+   <a href="meadow/">图形实验</a><a href="#projects">游戏</a>
+   <a data-talk target="_blank" rel="noopener noreferrer" href="https://drive.google.com/drive/search?q=Brooks%20Studio">项目对话</a>
+   <a data-shelf target="_blank" rel="noopener noreferrer" href="https://drive.google.com/drive/search?q=Brooks%20Studio">私人书架</a>
+ </nav>
+ <button id="phone" class="btn"><svg class="ico" aria-hidden="true"><use href="assets/ui.svg#qr"/></svg>手机看</button>
+</header>
+<main class="wrap">
+ <section class="personal" aria-label="个人资料" id="private" hidden>
+  <div class="mini">
+   <a id="newTalk" target="_blank" rel="noopener noreferrer">
+    <svg class="ico" aria-hidden="true"><use href="assets/ui.svg#chat"/></svg>
+    <div><h2>项目对话</h2><p>本次对话 · 结论与下一步 ↗</p></div>
+   </a>
+   <div class="miniActions"><a id="resume" href="resume/">回到原对话</a><a data-talk target="_blank" rel="noopener noreferrer">全部记录 ↗</a></div>
+  </div>
+  <div class="mini books">
+   <a id="book" target="_blank" rel="noopener noreferrer">
+    <svg class="ico" aria-hidden="true"><use href="assets/ui.svg#book"/></svg>
+    <div><h2>私人书架</h2><p>读本次文章 · PDF ↗</p></div>
+   </a>
+   <div class="miniActions"><a data-shelf target="_blank" rel="noopener noreferrer">全部资料 ↗</a></div>
+  </div>
+ </section>
+ <section class="hero" aria-labelledby="featured">
+   <img class="poster" alt="夕阳下，一条小径穿过花草和树木，伸向远处的山谷。" width="2048" height="1152" fetchpriority="high" src="assets/meadow.jpg?rev=20261220215000">
+   <video id="film" muted loop playsinline preload="none" aria-hidden="true" data-src="assets/meadow.mp4?rev=20261220215000"></video>
+   <div class="intro">
+     <div class="kicker"><i></i> WEBGPU LAB <span></span> 实时图形</div>
+     <h1 id="featured">风过草甸</h1>
+     <p>调节风向、光照与草叶密度，<br class="compact">实时查看画面与性能。</p>
+     <a class="btn bright enter" href="meadow/">进入实验室<svg class="ico" aria-hidden="true"><use href="assets/ui.svg#arrow"/></svg></a>
+   </div>
+   <button id="motion" type="button" class="square" aria-label="播放预览" title="播放预览"><svg class="ico" aria-hidden="true"><use href="assets/ui.svg#play"/></svg></button>
+ </section>
+ <section id="projects" aria-labelledby="listTitle">
+   <div class="sectionHead"><h2 id="listTitle">游戏与阅读</h2><span class="date">站点更新 <time data-release>2026.12.20</time></span></div>
+   <div class="shelf">
+     <a class="project" href="https://brooks-leee.github.io/penguin-xiake/">
+       <div class="cover"><img src="assets/pond.jpg" width="1024" height="628" alt="戴着斗笠的企鹅剑客站在草丛中"></div>
+       <div class="caption"><div><h3>剑客村长</h3><p>小池塘 <span>·</span> 动作冒险</p></div>
+       <svg class="ico" aria-hidden="true"><use href="assets/ui.svg#open"/></svg></div>
+     </a>
+     <a class="project" href="flight/">
+       <div class="cover"><img src="assets/flight.jpg" width="1024" height="628" alt="飞行员穿过雪山峡谷中的发光圆环"></div>
+       <div class="caption"><div><h3>火箭飞鼠</h3><p>雪鹰峰 <span>·</span> 翼装速降</p></div>
+       <svg class="ico" aria-hidden="true"><use href="assets/ui.svg#open"/></svg></div>
+     </a>
+     <a class="project" data-shelf target="_blank" rel="noopener noreferrer" href="https://drive.google.com/drive/search?q=Brooks%20Studio">
+       <div class="cover"><img src="assets/library.svg" width="1024" height="628" alt=""></div>
+       <div class="caption"><div><h3>私人书架<svg class="ico" aria-hidden="true"><use href="assets/ui.svg#lock"/></svg></h3><p id="shelfNote">登录 Google Drive 查找资料</p></div>
+       <svg class="ico" aria-hidden="true"><use href="assets/ui.svg#open"/></svg></div>
+     </a>
+   </div>
+ </section>
+</main>
+<footer class="wrap">
+ <span>© 2026 Brooks Studio</span>
+ <button id="forget" hidden>清除此设备的个人入口</button>
+ <a href="https://github.com/Brooks-Leee/Brooks-Leee.github.io" rel="noopener noreferrer" target="_blank">GitHub <svg class="ico" aria-hidden="true"><use href="assets/ui.svg#open"/></svg></a>
+</footer>
+<div id="toast" role="status" hidden></div>
+<button id="update" hidden>有新版本，点此刷新</button>
+</body>
+</html>

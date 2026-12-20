@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN" data-build="20261220215000">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101210">
+<meta name="referrer" content="no-referrer">
+<title>风过草甸 · Brooks Studio</title>
+<link rel="icon" href="../assets/mark.svg">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../common.css?rev=20261220215000">
+<link rel="stylesheet" href="lab.css?rev=20261220215000">
+<script src="../vendor/qrcode.js" defer></script>
+<script type="module" src="app.js?rev=20261220215000"></script>
+</head>
+<body>
+<header>
+ <a href="../" class="brand" aria-label="回到工作台"><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg#back"/></svg><img alt="" src="../assets/mark.svg"><b>Brooks Studio</b></a>
+ <h1>风过草甸</h1>
+ <button id="sendScene" class="btn bright"><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg#qr"/></svg>分享参数</button>
+</header>
+<main>
+ <section class="view">
+   <div id="workspace">
+    <div id="stage">
+     <img id="still" alt="草甸默认场景预览" src="../assets/meadow.jpg?rev=20261220215000">
+     <video id="replay" hidden loop muted playsinline preload="none" data-src="../assets/meadow.mp4?rev=20261220215000"></video>
+     <canvas id="live" hidden tabindex="0" aria-label="草甸实时场景。拖动或按箭头键转动镜头，滚轮缩放。"></canvas>
+     <div id="pair" hidden>
+      <canvas id="previous"></canvas>
+      <span class="tagA">A · 定格</span><span class="tagB">B · 当前</span>
+      <div id="split"><b>↔</b></div>
+      <input type="range" id="divider" min="4" max="96" value="50" aria-label="对比画面分界线">
+     </div>
+     <span class="mode" id="mode">正在启动 WebGPU</span>
+     <span id="legend" hidden>绿色近景　·　橙色远景</span>
+    </div>
+    <div class="toolbar">
+     <button class="square" id="play" aria-label="暂停" title="暂停" disabled><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg#pause"/></svg></button>
+     <div class="choices" id="cameras" aria-label="镜头">
+      <button data-camera="0">全景</button><button data-camera="1">贴地</button><button data-camera="2">俯瞰</button>
+     </div>
+     <button id="ab" class="btn tool" aria-pressed="false" title="定格当前画面再调参数" aria-label="对比画面"><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg#compare"/></svg><span>对比</span></button>
+     <button class="square tool" title="保存画面" aria-label="保存画面" id="snap"><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg#camera"/></svg></button>
+     <button class="square tool" title="放大画面" aria-label="放大画面" id="focus"><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg#expand"/></svg></button>
+    </div>
+   </div>
+   <p id="viewHelp">拖动画面转向，滚轮缩放。点「对比」固定左侧画面，再调参数。</p>
+   <div id="fallback" hidden><strong>当前播放默认场景的实录</strong><p id="reason"></p><p>下方保留链接中的参数。可在支持 WebGPU 的设备上打开，查看调好的实时画面。</p><button class="btn" id="retry">重新尝试</button></div>
+   <div class="performance" id="metrics">
+    <div class="sectionTitle"><h2><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg#graph"/></svg>实时性能</h2><button id="lod" aria-pressed="false">LOD 分布</button></div>
+    <div class="numbers">
+     <div><small>帧率</small><strong id="fps">—</strong><em>FPS</em></div>
+     <div><small>绘制草叶</small><strong id="blades">—</strong><em>株</em></div>
+     <div><small>GPU 撒点</small><strong id="scatter">—</strong><em>ms</em></div>
+     <div><small>GPU 绘制</small><strong id="draw">—</strong><em>ms</em></div>
+    </div>
+    <p id="info">等待读数…</p>
+   </div>
+ </section>
+ <aside id="settings">
+  <div class="sectionTitle"><h2><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg#tune"/></svg>场景参数</h2><button id="reset"><svg class="ico" aria-hidden="true"><use href="../assets/ui.svg#reset"/></svg>重置</button></div>
+  <fieldset id="fields" disabled>
+   <div class="choices" id="looks" aria-label="环境预设"><button data-look="0">落日</button><button data-look="1">晴昼</button><button data-look="2">疾风</button></div>
+   <div id="sliders"></div>
+   <details id="more"><summary>更多参数</summary><div id="advanced"></div></details>
+  </fieldset>
+  <p class="hint">分享链接会保留镜头、参数和风吹到的那一刻。</p>
+ </aside>
+</main>
+<div id="toast" role="status" hidden></div>
+<button id="update" hidden>有新版本，保留参数并刷新</button>
+</body>
+</html>

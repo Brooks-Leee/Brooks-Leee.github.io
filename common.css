@@ -1,0 +1,46 @@
+:root {
+  color-scheme:dark;
+  --bg:#101210;--card:#1a1d1a;--stroke:#30342f;--muted:#a3aaa1;
+  --text:#f4f5ed;--lime:#defb91;--ink:#18220b;
+  --mono:'Cascadia Mono',Consolas,'SFMono-Regular',monospace;
+  font-family:'Inter','Segoe UI','PingFang SC','Microsoft YaHei UI','Microsoft YaHei',sans-serif;
+  color:var(--text);background:var(--bg);font-synthesis:none;
+  -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;
+}
+* {box-sizing:border-box}
+[hidden]{display:none!important}
+html,body,h1,h2,h3,p,figure{margin:0}
+button,input,select,a{color:inherit;font:inherit}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{border:0;background:none;cursor:pointer;padding:0}
+button:disabled{cursor:default;opacity:.38}
+:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+a{text-decoration:none}
+.ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn,.square,.brand{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.brand{font:650 21px 'Segoe UI',Arial,sans-serif;letter-spacing:-.75px;white-space:nowrap}
+.brand img{height:34px;width:34px}
+.brand span{color:var(--muted);font-weight:430;margin-left:-4px}
+.btn,.square{border:1px solid var(--stroke);border-radius:11px;background:#ffffff06;transition:.2s background-color,.2s border-color,.2s color;white-space:nowrap}
+.btn{height:40px;padding:0 16px;font-weight:550;font-size:14px}
+.square{width:39px;height:39px}
+.btn.bright{background:var(--lime);color:var(--ink);border-color:transparent}
+@media(hover:hover){
+ .btn:not(:disabled):hover,.square:not(:disabled):hover{background-color:#ffffff14;border-color:#ffffff38}
+ .btn.bright:not(:disabled):hover{background-color:#eaffb5}
+}
+#send{color:var(--text);background:#1a1d1a;padding:22px 24px 18px;border:1px solid #41463d;border-radius:23px;max-width:calc(100% - 24px);width:372px;box-shadow:0 18px 115px #0007}
+#send::backdrop{background:#040805b8;backdrop-filter:blur(9px)}
+.dialogHead,.dialogActions{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.dialogHead{font-size:18px}
+.dialogHead button{width:34px;height:34px;border-radius:50%;border-color:transparent}
+#qrBox{text-align:center;margin:18px auto;color:var(--muted)}
+#qrBox canvas{display:block;margin:auto;width:min(100%,240px,40vh);border-radius:13px;image-rendering:pixelated}
+#send p{font-size:14px;line-height:1.7;color:#c7cbbf}
+#send input{border:1px solid var(--stroke);border-radius:9px;background:#101210;font:12px var(--mono);padding:12px;width:100%;margin:13px 0;direction:ltr}
+.dialogActions button{flex:1}
+#copyStatus{display:block;color:var(--lime);font-size:13px;margin:9px 0 0;text-align:center}
+#copyStatus:empty{margin:0}
+#toast,#update{position:fixed;z-index:15;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border-radius:20px;background:#e9efe0;color:#102312;padding:11px 18px;font-size:14px;box-shadow:0 4px 25px #0003;width:max-content;max-width:90vw}
+#update{top:14px;bottom:auto;background:var(--lime)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
