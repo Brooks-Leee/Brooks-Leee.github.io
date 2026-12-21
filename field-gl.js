@@ -49,18 +49,24 @@ void main(){
   z+=grid*.71*cos(h*4.42+q*2.5-t*.29);angle-=grid*.86*sin(sweep);
   ink=mix(ink,spectrum(.44+.37*sin(h*3.8+q*5.11-t*.31-s*.9)+.25*(a-.5)),grid);
  }
+ float trail=fract(t*.19+.12);
+ float pulse=1.-smoothstep(.0,.085,abs(trail-(.5+(s-.5)*(.96-.9*u))));
+ vec3 warm=mix(vec3(.54,.21,.93),vec3(1.,.40,.16),smoothstep(.05,.95,.48+.32*sin(h*4.+q*4.+t*.38)+.32*a));
+ ink=mix(ink,warm,s*.93);
+ ink=mix(ink,vec3(1.,.68,.16),pulse*.78);
+ xy.y+=s*.046*sin(q*8.+t*.75+h*4.);
  xy=mix(xy,1.-xy,s);
  vec2 safe=abs(xy-vec2(.5,.485));
- float mask=smoothstep(0.,1.,mix((safe.x-.235)*5.8+max(0.,safe.y-.11)*2.9,(safe.y-.187)*8.6,smallScreen));
+ float mask=smoothstep(0.,1.,mix((safe.x-.235)*5.8+max(0.,safe.y-.11)*2.9,(safe.y-.244)*9.6,smallScreen));
  float fade=clamp(mix((.943-u)*4.8+rings,(.86-u)*3.45+grid+rings,smallScreen),0.,1.);
  float ends=smoothstep(0.,1.,(.5-abs(xy.y-.5))*mix(7.,11.,smallScreen));
  vec2 diff=xy*viewport.xy-pointer.xy;
  float response=exp(-dot(diff,diff)*pointer.w)*pointer.z;
  vec2 pos=xy*viewport.xy+response*(diff*.65+vec2(-diff.y,diff.x)*(1.-2.*s)*.36);
  float strength=clamp((.24+.48*b+.36*r+.14*z)*mask*fade*mix(1.,.72,loose)*ends+response*.65,0.,1.);
- tint=vec4(ink,smoothstep(0.,.09,strength)*(.05+strength*.82));
+ tint=vec4(ink,smoothstep(0.,.09,strength)*min(1.,.05+strength*(.82+.5*pulse)));
  float len=(.63+2.8*r*r+loose*1.08+.04)*(1.+.27*z)*amp*(1.+.92*response)*(1.-grid*.69);
- float radius=amp*(.43+.72*strength);
+ float radius=amp*(.43+.72*strength+.8*pulse*r);
  direction=vec2(cos(angle),sin(angle));
  gl_Position=vec4(((pos+direction*len*.5)/viewport.xy*2.-1.)*vec2(1.,-1.),0.,1.);
  gl_PointSize=ceil((radius*2.+len)*viewport.z+2.);

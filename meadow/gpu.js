@@ -1,4 +1,4 @@
-import {oakGeometry} from './grove.js?rev=20261221074442';
+import {oakGeometry} from './grove.js?rev=20261221084014';
 // A single command encoder carries scatter, indirect rendering, and optional asynchronous stats.
 export async function createRenderer(canvas, {onStats, onError, lite}) {
   if (!navigator.gpu || !window.isSecureContext) throw Error('WebGPU 需要支持此功能的浏览器和安全连接');
@@ -12,7 +12,7 @@ export async function createRenderer(canvas, {onStats, onError, lite}) {
   if (!ctx) throw Error('无法创建 WebGPU 画面');
   const fmt=navigator.gpu.getPreferredCanvasFormat();
   ctx.configure({device,format:fmt,alphaMode:'opaque'});
-  const response=await fetch(new URL('./field.wgsl?rev=20261221074442',import.meta.url),{cache:'no-cache'});
+  const response=await fetch(new URL('./field.wgsl?rev=20261221084014',import.meta.url),{cache:'no-cache'});
   if(!response.ok)throw Error('着色器暂时无法加载');
   const module=device.createShaderModule({code:await response.text(),label:'Meadow WGSL'});
   if(module.getCompilationInfo) {

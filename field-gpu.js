@@ -64,9 +64,15 @@ fn spectrum(k:f32)->vec3f{
   angle-=grid*.86*sin(sweep);
   tint=mix(tint,spectrum(.44+.37*sin(h*3.8+q*5.11-t*.31-s*.9)+.25*(a-.5)),grid);
  }
+ let trail=fract(t*.19+.12);
+ let pulse=1.-smoothstep(.0,.085,abs(trail-(.5+(s-.5)*(.96-.9*u))));
+ let warm=mix(vec3f(.54,.21,.93),vec3f(1.,.40,.16),smoothstep(.05,.95,.48+.32*sin(h*4.+q*4.+t*.38)+.32*a));
+ tint=mix(tint,warm,s*.93);
+ tint=mix(tint,vec3f(1.,.68,.16),pulse*.78);
+ y+=s*.046*sin(q*8.+t*.75+h*4.);
  let xy=mix(vec2f(x,y),1.-vec2f(x,y),s);
  let safe=abs(xy-vec2f(.5,.485));
- let mask=smoothstep(0.,1.,mix((safe.x-.235)*5.8+max(0.,safe.y-.11)*2.9,(safe.y-.187)*8.6,small));
+ let mask=smoothstep(0.,1.,mix((safe.x-.235)*5.8+max(0.,safe.y-.11)*2.9,(safe.y-.244)*9.6,small));
  let fade=clamp(mix((.943-u)*4.8+rings,(.86-u)*3.45+grid+rings,small),0.,1.);
  let ends=smoothstep(0.,1.,(.5-abs(y-.5))*mix(7.,11.,small));
  let diff=xy*viewport-cursor.xy;
@@ -74,9 +80,9 @@ fn spectrum(k:f32)->vec3f{
  let twist=(1.-2.*s)*.36;
  let pos=xy*viewport+response*(diff*.65+vec2f(-diff.y,diff.x)*twist);
  let strength=clamp((.24+.48*b+.36*r+.14*z)*mask*fade*mix(1.,.72,loose)*ends+response*.65,0.,1.);
- let alpha=smoothstep(0.,.09,strength)*(.05+strength*.82);
+ let alpha=smoothstep(0.,.09,strength)*min(1.,.05+strength*(.82+.5*pulse));
  let len=(.63+2.8*r*r+loose*1.08+.04)*(1.+.27*z)*amp*(1.+.92*response)*(1.-grid*.69);
- let radius=amp*(.43+.72*strength);
+ let radius=amp*(.43+.72*strength+.8*pulse*r);
  let extent=radius+pixel*.78;
  let local=(vec2f(f32(id&1u),f32(id>>1u))*2.-1.)*vec2f(extent+len*.5,extent);
  let dir=vec2f(cos(angle),sin(angle));

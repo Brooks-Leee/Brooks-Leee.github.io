@@ -117,11 +117,11 @@ export async function particles(canvas,icon){
  }
  async function init(gpu){
    if(gpu){
-     try{renderer=await (await import('./field-gpu.js?rev=20261221074442')).gpuField(canvas,lost);}
+     try{renderer=await (await import('./field-gpu.js?rev=20261221084014')).gpuField(canvas,lost);}
      catch(e){console.info('Using the alternate particle renderer',e.message);}
    }
    if(!renderer){
-     try{renderer=(await import('./field-gl.js?rev=20261221074442')).glField(canvas,lost);}
+     try{renderer=(await import('./field-gl.js?rev=20261221084014')).glField(canvas,lost);}
      catch{return;}
    }
    canvas.dataset.renderer=renderer.name;

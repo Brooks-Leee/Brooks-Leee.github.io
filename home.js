@@ -1,6 +1,6 @@
-import {$,icon,share,notice} from './common.js?rev=20261221074442';
+import {$,icon,share,notice} from './common.js?rev=20261221084014';
 
-import {shortcuts,forget,personalURL,folderURL,itemURL} from './profile.js?rev=20261221074442';
+import {shortcuts,forget,personalURL,folderURL,itemURL} from './profile.js?rev=20261221084014';
 let profile;
 function setBooks(){
   profile=shortcuts();
@@ -14,6 +14,9 @@ function setBooks(){
   $('resume').hidden=!thread;
   $('topic').textContent=profile.name||'';
   $('featured').hidden=!!thread;
+  $('portfolio').hidden=!!desk;
+  $('personal').hidden=!desk;
+  document.querySelectorAll('#nav [data-talk],#nav [data-shelf]').forEach(a=>a.hidden=!desk);
   $('forget').hidden=!desk;
 }
 setBooks();
@@ -71,4 +74,4 @@ function menu(open){
 $('menu').onclick=()=>menu(!$('nav').classList.contains('open'));
 document.addEventListener('click',e=>{if(!e.composedPath().includes($('menu'))&&$('nav').classList.contains('open'))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
-import('./particles.js?rev=20261221074442').then(({particles})=>particles($('field'),icon)).catch(()=>{});
+import('./particles.js?rev=20261221084014').then(({particles})=>particles($('field'),icon)).catch(()=>{});
